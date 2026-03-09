@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProcureAI - Multi-Agent Procurement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">PA</div>
+        <div>
+          <h1>ProcureAI</h1>
+          <p>Multi-Agent Sourcing</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-tab="overview">Tổng quan</button>
+        <button class="nav-item" data-tab="rfq">Tạo RFQ</button>
+        <button class="nav-item" data-tab="sourcing">Agent 1 · Sourcing</button>
+        <button class="nav-item" data-tab="negotiation">Agent 2 · Negotiation</button>
+        <button class="nav-item" data-tab="analysis">Agent 3 · Analysis</button>
+        <button class="nav-item" data-tab="approval">Approve & Contract</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill online">● 3 agent đang hoạt động</div>
+        <p>Bản demo web cho quy trình mua hàng tự động B2B.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="tab active" id="overview">
+        <div class="hero card">
+          <div>
+            <span class="eyebrow">Nền tảng mua hàng thông minh</span>
+            <h2>Tự động tìm NCC, đàm phán qua email, chốt lựa chọn tốt nhất</h2>
+            <p>Thiết kế theo mô hình 3 agent: Data Miner, Negotiator, Analyst. Giám đốc chỉ cần tạo yêu cầu, theo dõi tiến trình và bấm duyệt.</p>
+            <div class="hero-actions">
+              <button class="primary go-to" data-target="rfq">Tạo yêu cầu mua hàng</button>
+              <a class="secondary" href="https://www.figma.com/online-whiteboard/create-diagram/22a3c922-1132-4910-aa9a-44dda3d54e09?utm_source=chatgpt&utm_content=edit_in_figjam&oai_id=v1%2Fn6YOolTzNQSq0hltHzXoxsxtUSdn7U2eJH33sZ5iJYgEvqeOdIEXUE&request_id=f59a9cb8-31a1-46fa-9436-62e47cfc52cb" target="_blank" rel="noreferrer">Xem sơ đồ hệ thống</a>
+            </div>
+          </div>
+          <div class="hero-grid">
+            <div class="metric"><strong>20</strong><span>NCC shortlist</span></div>
+            <div class="metric"><strong>48h</strong><span>Tự động đàm phán</span></div>
+            <div class="metric"><strong>Top 3</strong><span>Đề xuất cuối</span></div>
+            <div class="metric"><strong>1 click</strong><span>Duyệt & sinh hợp đồng</span></div>
+          </div>
+        </div>
+
+        <div class="agents-grid">
+          <article class="card agent-card">
+            <div class="agent-header"><span class="agent-dot miner"></span><h3>Agent 1 · Data Miner</h3></div>
+            <p>Quét ERP, nguồn B2B, lịch sử giao dịch, đánh giá tín nhiệm để lọc NCC phù hợp nhất.</p>
+          </article>
+          <article class="card agent-card">
+            <div class="agent-header"><span class="agent-dot negotiator"></span><h3>Agent 2 · Negotiator</h3></div>
+            <p>Soạn email cá nhân hoá, đọc phản hồi, bóc tách PDF báo giá và phản hồi đàm phán theo chiến lược.</p>
+          </article>
+          <article class="card agent-card">
+            <div class="agent-header"><span class="agent-dot analyst"></span><h3>Agent 3 · Analyst</h3></div>
+            <p>Tổng hợp giá, lead time, payment term, độ tin cậy và đề xuất top 3 nhà cung cấp tốt nhất.</p>
+          </article>
+        </div>
+
+        <div class="card timeline-card">
+          <h3>Luồng xử lý</h3>
+          <div class="timeline">
+            <div><span>1</span><p>Tạo RFQ</p></div>
+            <div><span>2</span><p>Tìm NCC</p></div>
+            <div><span>3</span><p>Gửi Auto-RFQ</p></div>
+            <div><span>4</span><p>Đàm phán tự động</p></div>
+            <div><span>5</span><p>Dashboard & Approve</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab" id="rfq">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Bước 1</span>
+            <h2>Tạo yêu cầu mua hàng</h2>
+          </div>
+          <button class="secondary fill-sample">Nạp dữ liệu mẫu</button>
+        </div>
+        <div class="card">
+          <form id="rfqForm" class="rfq-form">
+            <label>
+              Tên vật tư / hàng hóa
+              <input type="text" id="itemName" placeholder="Ví dụ: vỏ hộp carton in logo" />
+            </label>
+            <label>
+              Số lượng
+              <input type="number" id="quantity" placeholder="50000" />
+            </label>
+            <label>
+              Quy cách / tiêu chuẩn
+              <input type="text" id="spec" placeholder="5 lớp, in logo 2 màu" />
+            </label>
+            <label>
+              Ngân sách tối đa (đ/đơn vị)
+              <input type="number" id="budget" placeholder="8000" />
+            </label>
+            <label>
+              Nơi giao hàng
+              <input type="text" id="delivery" placeholder="Xưởng Đà Nẵng" />
+            </label>
+            <label>
+              Hạn giao hàng
+              <input type="date" id="deadline" />
+            </label>
+            <label>
+              Điều khoản thanh toán
+              <input type="text" id="payment" placeholder="Công nợ 30 ngày" />
+            </label>
+            <label class="full">
+              Ghi chú chiến lược đàm phán
+              <textarea id="strategy" rows="4" placeholder="Ví dụ: Ưu tiên NCC từng giao đúng hạn, có thể ứng trước 50% nếu giá xuống 8.200đ."></textarea>
+            </label>
+            <div class="full form-actions">
+              <button type="submit" class="primary">Khởi động 3 agent</button>
+              <button type="button" class="secondary go-to" data-target="sourcing">Xem pipeline mẫu</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="tab" id="sourcing">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Bước 2</span>
+            <h2>Agent 1 · Shortlist nhà cung cấp</h2>
+          </div>
+          <div class="status-pill">ERP + B2B + lịch sử giao dịch</div>
+        </div>
+        <div class="card progress-card">
+          <div class="progress-head">
+            <div>
+              <h3>Tiến trình sourcing</h3>
+              <p>Data Miner đang quét nguồn và chấm điểm NCC.</p>
+            </div>
+            <strong id="sourcingProgressText">0%</strong>
+          </div>
+          <div class="progress-bar"><div id="sourcingProgressFill"></div></div>
+        </div>
+        <div class="supplier-list" id="supplierList"></div>
+      </section>
+
+      <section class="tab" id="negotiation">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Bước 3-4</span>
+            <h2>Agent 2 · Inbox đàm phán tự động</h2>
+          </div>
+          <div class="status-pill warning">Email + PDF parser + chiến lược mặc cả</div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <h3>Chiến lược hiện tại</h3>
+            <ul class="strategy-list" id="strategyList"></ul>
+          </div>
+          <div class="card">
+            <h3>Kết quả theo dõi</h3>
+            <div class="metrics-inline">
+              <div><strong id="rfqSent">20</strong><span>RFQ đã gửi</span></div>
+              <div><strong id="repliesCount">12</strong><span>Phản hồi</span></div>
+              <div><strong id="negotiatedCount">8</strong><span>Đang thương lượng</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="message-list" id="messageList"></div>
+      </section>
+
+      <section class="tab" id="analysis">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Bước 5</span>
+            <h2>Agent 3 · Dashboard so sánh báo giá</h2>
+          </div>
+          <button class="secondary rank-btn">Tính lại xếp hạng</button>
+        </div>
+        <div class="card table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>NCC</th>
+                <th>Giá cuối</th>
+                <th>Lead time</th>
+                <th>Thanh toán</th>
+                <th>Tín nhiệm</th>
+                <th>Điểm tổng</th>
+              </tr>
+            </thead>
+            <tbody id="analysisTable"></tbody>
+          </table>
+        </div>
+        <div class="recommendations" id="recommendations"></div>
+      </section>
+
+      <section class="tab" id="approval">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Phê duyệt</span>
+            <h2>Approve & sinh hợp đồng nguyên tắc</h2>
+          </div>
+          <div class="status-pill success">Chờ giám đốc duyệt</div>
+        </div>
+        <div class="approval-layout">
+          <div class="card">
+            <h3>Lựa chọn được đề xuất</h3>
+            <div id="winnerCard"></div>
+            <button class="primary approve-btn">Approve nhà cung cấp này</button>
+          </div>
+          <div class="card contract-card">
+            <h3>Hợp đồng nguyên tắc sinh tự động</h3>
+            <div id="contractPreview" class="contract-preview"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
